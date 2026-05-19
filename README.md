@@ -86,10 +86,52 @@ Gera as figuras em `outputs/figures/`.
 | Rodovias | DNIT | DNIT (2021) |
 | Zoneamento agrícola | MAPA | MAPA (2023) |
 
-## Próximos passos — Paper 2 (viabilidade econômica)
+## Paper 2 — Viabilidade Econômica da Conversão
 
-Cruzar o mapa de potencial de expansão com:
-- Custos de conversão por tipo de degradação e bioma (FGV Agro, 2023)
-- Preço de commodity esperado por município (acesso a mercado, frete)
-- Custo de oportunidade da pecuária atual
-- → VPL da conversão pastagem degradada → lavoura por pixel/município
+### Pergunta central
+*Onde e sob quais condições a conversão de pastagens degradadas em lavoura é economicamente viável no Brasil?*
+
+### Metodologia
+
+**Modelo de VPL por hectare:**
+```
+VPL = Σ [ (Receita_t - Custo_operacional_t) / (1+r)^t ] - Investimento_0
+```
+
+| Componente | Dado | Fonte |
+|---|---|---|
+| `Investimento_0` | Custo recuperação + conversão (R$/ha) | FGV Agro (2023) |
+| `Receita_t` | Produtividade (sc/ha) × preço soja (R$/sc) | IBGE PAM + CEPEA |
+| `Custo_operacional_t` | Custo produção anual (R$/ha) | CONAB (2022/23) |
+| `r` | 6% (crédito rural) e 12% (oportunidade) | — |
+| Horizonte | 15 anos | — |
+| Custo de oportunidade | Renda arrendamento pecuária (R$/ha/ano) | CNA/CONAB |
+| Prêmio carbono (opcional) | R$ 150/ha/ano | estimativa conservadora |
+
+### Scripts do Paper 2
+
+```bash
+python scripts/05_download_economic_data.py   # baixa PAM/CONAB/FGV
+python scripts/06_economic_analysis.py        # calcula VPL/TIR/payback por município
+python scripts/07_economic_maps.py            # gera figuras econômicas
+```
+
+### Figuras geradas
+
+| Figura | Descrição |
+|---|---|
+| `fig_econ_1_vpl_nacional.png` | Mapa coroplético de VPL por município (6% a.a.) |
+| `fig_econ_2_viabilidade.png` | Viável/inviável: 3 cenários (6%, 12%, com carbono) |
+| `fig_econ_3_sensibilidade.png` | Curva de sensibilidade VPL × taxa de desconto por bioma |
+| `fig_econ_5_cenarios_bioma.png` | Barras: VPL por bioma, degradação e cenário |
+| `fig_econ_6_breakeven.png` | Preço mínimo de soja para viabilidade por bioma |
+
+### Fontes econômicas
+
+| Dado | Fonte |
+|---|---|
+| Custos de recuperação de pastagem (R$/ha) | FGV Agro - Obs. Bioeconomia (2023) |
+| Produtividade de soja por município | IBGE PAM 2022 (SIDRA Tabela 1612) |
+| Custos de produção de soja | CONAB planilhas 2022/23 |
+| Preços de soja por estado | CEPEA/ESALQ indicadores 2022 |
+| Renda de arrendamento pecuário | CNA/CONAB média regional |
