@@ -1,0 +1,11 @@
+data/raw/
+data/interim/
+data/processed/
+outputs/figures/
+outputs/tables/
+__pycache__/
+*.pyc
+.env
+*.tif
+*.zip
+*.csv
